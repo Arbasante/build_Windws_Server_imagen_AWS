@@ -1,0 +1,5 @@
+region          = "us-east-2"
+ami_name        = "eBillCloud_test"
+instance_type   = "c5.xlarge"
+source_ami      = "ami-0c84451959d149095"
+ami_description = "AMI Cloud FYM TECHNOLOGY"
