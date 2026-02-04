@@ -36,6 +36,12 @@ build {
     destination = "C:\\Users\\Public\\"
   }
 
+  provisioner "file" {
+    source      = "deploy.ps1"
+    destination = "C:\\Users\\Public\\"
+  }
+
+
   provisioner "powershell" {
     inline = ["C:\\Users\\Public\\install_all.ps1"]
   }
