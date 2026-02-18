@@ -8,18 +8,18 @@ packer {
 }
 
 source "amazon-ebs" "windows" {
-  region           = var.region
-  instance_type    = var.instance_type
-  source_ami       = var.source_ami
-  ami_name         = var.ami_name
-  ami_description  = var.ami_description
+  region          = var.region
+  instance_type   = var.instance_type
+  source_ami      = var.source_ami
+  ami_name        = var.ami_name
+  ami_description = var.ami_description
 
-  communicator     = "winrm"
-  winrm_username   = "Administrator"
-  winrm_use_ssl    = false
-  winrm_timeout    = "30m"
+  communicator   = "winrm"
+  winrm_username = "Administrator"
+  winrm_use_ssl  = false
+  winrm_timeout  = "30m"
 
-  user_data_file   = "${path.root}/bootstrap_win.ps1"
+  user_data_file = "${path.root}/bootstrap_win.ps1"
 
   tags = {
     Name = var.ami_name
@@ -29,7 +29,7 @@ source "amazon-ebs" "windows" {
 build {
   sources = ["source.amazon-ebs.windows"]
 
-    
+
   provisioner "file" {
     source      = "${path.root}/install_all.ps1"
     destination = "C:/Users/Public/install.ps1"
@@ -40,7 +40,7 @@ build {
     destination = "C:/Users/Public/deploy.ps1"
   }
 
-    provisioner "powershell" {
+  provisioner "powershell" {
     inline = [
       "Write-Host 'Ejecutando install.ps1 en VM temporal'",
       "Set-ExecutionPolicy Bypass -Scope Process -Force",
@@ -59,7 +59,7 @@ build {
     destination = "C:/ProgramData/Amazon/EC2Launch/config/agent-config.yml"
   }
 
- 
+
   provisioner "powershell" {
     inline = [
       "Write-Host 'Definiendo password fijo para Administrator'",

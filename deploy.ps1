@@ -22,7 +22,6 @@ try {
     # VALIDACIÓN: ¿Ya está desplegado?
     # =====================================================
     $SiteName = "WS"
-    $HostName = "ebilltest.facturaenlinea.co"
     $ExtractPath = "C:\inetpub\wwwroot\WS"
     
     Import-Module WebAdministration -ErrorAction Stop
@@ -189,7 +188,7 @@ try {
     
     # Configurar Bindings y Certificado
     Get-WebBinding -Name $SiteName -Protocol https | Remove-WebBinding
-    New-WebBinding -Name $SiteName -Protocol https -Port 443 -HostHeader $HostName -SslFlags 1
+    New-WebBinding -Name $SiteName -Protocol https -Port 443  
     (Get-WebBinding -Name $SiteName -Protocol https).AddSslCertificate($cert.Thumbprint, "My")
     
     # =====================================================

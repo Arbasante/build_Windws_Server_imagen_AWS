@@ -19,5 +19,5 @@ variable "ami_description" {
 }
 
 variable "winrm_password" {
-  type      = string
+  type = string
 }
